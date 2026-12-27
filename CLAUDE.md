@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-GlyphKit is a Swift Package (iOS 17+ / macOS 14+, Swift 6) that renders a single font glyph as a vector outline inside a SwiftUI `Canvas`, bypassing `UILabel`/`NSTextField`/text rendering entirely (no baseline shifts, no Dynamic Type interference). It extracts the glyph's `CGPath` via Core Text and draws it with point-precise sizing/placement.
+GlyphKit is a Swift Package (iOS 16+ / macOS 14+, Swift 6) that renders a single font glyph as a vector outline inside a SwiftUI `Canvas`, bypassing `UILabel`/`NSTextField`/text rendering entirely (no baseline shifts, no Dynamic Type interference). It extracts the glyph's `CGPath` via Core Text and draws it with point-precise sizing/placement.
 
 ## Commands
 
@@ -26,6 +26,8 @@ xcodebuild test -scheme GlyphKit -destination 'platform=iOS Simulator,name=iPhon
 # Run all tests on macOS
 xcodebuild test -scheme GlyphKit -destination 'platform=macOS'
 ```
+
+The `Makefile` wraps these for the terminal: `make test` (iOS and macOS), `make test-ios` (first installed iPhone simulator, or `DEVICE="..."`), `make test-macos`, `make simulators`. The rule above applies to the `make` test targets too.
 
 Tests use the `Testing` framework (`@Suite` / `@Test` / `#expect`), not XCTest.
 

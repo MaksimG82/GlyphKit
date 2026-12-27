@@ -199,9 +199,7 @@ public struct GlyphShape: InsettableShape {
         GlyphShape("&")
             .stroke(.red, style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [4, 4]))
 
-        GlyphShape("g")
-            .fill(.yellow)
-            .stroke(.orange, lineWidth: 3)
+        FilledAndStrokedGlyphPreview()
     }
     .frame(height: 80)
     .padding()
@@ -256,6 +254,27 @@ public struct GlyphShape: InsettableShape {
 
 #Preview("GlyphShape — trim animation") {
     TrimmedGlyphPreview()
+}
+
+/// Fills and strokes the same glyph.
+///
+/// Chaining `stroke` after `fill` requires iOS 17, so iOS 16 draws the stroke in an overlay.
+private struct FilledAndStrokedGlyphPreview: View {
+
+    var body: some View {
+        if #available(iOS 17, *) {
+            GlyphShape("g")
+                .fill(.yellow)
+                .stroke(.orange, lineWidth: 3)
+        } else {
+            GlyphShape("g")
+                .fill(.yellow)
+                .overlay {
+                    GlyphShape("g")
+                        .stroke(.orange, lineWidth: 3)
+                }
+        }
+    }
 }
 
 /// Draws a glyph's outline progressively by animating `trim(from:to:)`.

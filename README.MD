@@ -4,7 +4,7 @@ Render any font glyph into a SwiftUI view with point-precise sizing — tight to
 
 ![Version](https://img.shields.io/github/v/tag/MaksimG82/GlyphKit?label=version)
 ![Swift](https://img.shields.io/badge/Swift-6.0-orange)
-![iOS](https://img.shields.io/badge/iOS-17%2B-blue)
+![iOS](https://img.shields.io/badge/iOS-16%2B-blue)
 ![macOS](https://img.shields.io/badge/macOS-14%2B-blue)
 ![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen)
 ![Documentation](https://img.shields.io/badge/Documentation-DocC-blue)
@@ -32,7 +32,7 @@ Render any font glyph into a SwiftUI view with point-precise sizing — tight to
 
 ## Requirements
 
-- iOS 17+ / macOS 14+
+- iOS 16+ / macOS 14+
 - Swift 6
 
 ## Installation
@@ -90,10 +90,19 @@ GlyphShape("3",
 GlyphShape("A")
     .stroke(.blue, lineWidth: 2)
 
-// Fill and stroke
-GlyphShape("g")
-    .fill(.yellow)
-    .stroke(.orange, lineWidth: 3)
+// Fill and stroke (chaining them requires iOS 17; use an overlay on iOS 16)
+if #available(iOS 17, *) {
+    GlyphShape("g")
+        .fill(.yellow)
+        .stroke(.orange, lineWidth: 3)
+} else {
+    GlyphShape("g")
+        .fill(.yellow)
+        .overlay {
+            GlyphShape("g")
+                .stroke(.orange, lineWidth: 3)
+        }
+}
 
 // Stroke kept entirely inside the frame (GlyphShape is an InsettableShape).
 // Round joins stop sharp corners from poking out past the frame.
@@ -170,9 +179,9 @@ GlyphKit is well suited for grid-based educational UIs where glyphs must sit pre
 
 ## Limitations
 
-GlyphKit renders the outline of a single glyph, so it supports characters that the chosen font maps to one glyph with a vector outline.
+GlyphKit renders the vector outline of a single character, including characters composed of several glyphs, such as a letter with combining marks.
 
-- **Characters outside the font.** If the font has no glyph for the character, nothing is drawn. There is no fallback to another font (for example, a CJK character in Georgia).
+- **Characters outside the font.** If the font has no glyph for the character, Core Text substitutes a fallback font (for example, for a CJK character in Georgia), so the glyph's style may differ from the chosen font. `.fontMetrics` sizing still uses the metrics of the chosen font.
 - **Color emoji.** Emoji are stored as bitmaps in their fonts and have no outline, so they are not drawn.
 - **Empty glyphs.** Characters without an outline, such as a space or a zero-width character, draw nothing.
 

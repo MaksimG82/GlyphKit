@@ -27,6 +27,8 @@ xcodebuild test -scheme GlyphKit -destination 'platform=iOS Simulator,name=iPhon
 xcodebuild test -scheme GlyphKit -destination 'platform=macOS'
 ```
 
+The `Makefile` wraps these for the terminal: `make test` (iOS and macOS), `make test-ios` (first installed iPhone simulator, or `DEVICE="..."`), `make test-macos`, `make simulators`. The rule above applies to the `make` test targets too.
+
 Tests use the `Testing` framework (`@Suite` / `@Test` / `#expect`), not XCTest.
 
 CI (`.github/workflows/tests.yml`) runs the same `xcodebuild test` command on `macos-15` as a matrix over the `iPhone 16` simulator and `platform=macOS` for pushes/PRs to `main`/`develop`. A second workflow (`deploy-documentation.yml`) builds the DocC archive via `xcodebuild docbuild` and publishes it to GitHub Pages on the same branches.
